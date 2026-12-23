@@ -30,8 +30,14 @@ jobs:
       - name: Accept Android SDK licenses
         shell: bash
         run: |
-          set -o pipefail
-          yes | sdkmanager --licenses || test $? -eq 141
+          output=$(yes | sdkmanager --licenses 2>&1 || true)
+          echo "$output"
+          if echo "$output" | grep -q "All SDK package licenses accepted"; then
+            echo "SDK licenses accepted successfully"
+          else
+            echo "SDK license acceptance failed"
+            exit 1
+          fi
 
       - name: Install Android SDK components
         run: |
