@@ -1,3 +1,4 @@
+
 name: Build VIBE APK
 
 on:
@@ -29,7 +30,8 @@ jobs:
       - name: Accept Android SDK licenses
         shell: bash
         run: |
-          yes | sdkmanager --licenses
+          set -o pipefail
+          yes | sdkmanager --licenses || test $? -eq 141
 
       - name: Install Android SDK components
         run: |
